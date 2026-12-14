@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App - Abu Bakar</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:linear-gradient(135deg,#4facfe,#00f2fe);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+  .card{background:white;width:100%;max-width:400px;border-radius:20px;padding:30px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+  h1{font-size:24px;margin-bottom:20px;color:#333}
+  .search{display:flex;gap:10px;margin-bottom:20px}
+  input{flex:1;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:16px;outline:none}
+  input:focus{border-color:#4facfe}
+  button{padding:12px 20px;background:#4facfe;color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer}
+  button:hover{background:#3a8bfe}
+  .temp{font-size:60px;font-weight:bold;color:#333}
+  .city{font-size:22px;margin:10px 0;color:#555}
+  .desc{font-size:16px;color:#888;text-transform:capitalize}
+  .details{display:flex;justify-content:space-around;margin-top:25px;background:#f5f5f5;padding:15px;border-radius:12px}
+  .details div{text-align:center}
+  .details span{display:block;font-size:14px;color:#888}
+  .details b{font-size:18px;color:#333}
+  #result{display:none}
+  #error{color:red;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🌦️ Weather App</h1>
+  <div class="search">
+    <input type="text" id="cityInput" placeholder="City likho... e.g Lahore">
+    <button onclick="getWeather()">Search</button>
+  </div>
+  <p id="error">City nahi mili, dobara likho!</p>
+  <div id="result">
+    <div class="temp" id="temp">--°C</div>
+    <div class="city" id="cityName">--</div>
+    <div class="desc" id="desc">--</div>
+    <div class="details">
+      <div><span>Humidity</span><b id="humidity">--</b></div>
+      <div><span>Wind</span><b id="wind">--</b></div>
+      <div><span>Feels Like</span><b id="feels">--</b></div>
+    </div>
+  </div>
+  <p style="margin-top:20px;font-size:13px;color:#aaa">Made by Abu Bakar Subhani</p>
+</div>
+
+<script>
+async function getWeather(){
+  let city = document.getElementById('cityInput').value;
+  if(!city){ alert('Pehle city ka naam likho!'); return; }
+  try{
+    // Step 1: City ka Latitude / Longitude lo
+    let geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en&format=json`);
+    let geoData = await geo.json();
+    if(!geoData.results){ document.getElementById('error').style.display='block'; return; }
+    let place = geoData.results[0];
+    // Step 2: Us location ka Weather lo
+    let res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`);
+    let data = await res.json();
+    let codes = {0:'Clear Sky',1:'Mainly Clear',2:'Partly Cloudy',3:'Overcast',45:'Foggy',48:'Foggy',51:'Light Drizzle',61:'Light Rain',63:'Rain',65:'Heavy Rain',71:'Light Snow',80:'Light Showers',95:'Thunderstorm'};
+    document.getElementById('error').style.display='none';
+    document.getElementById('result').style.display='block';
+    document.getElementById('temp').innerText = Math.round(data.current.temperature_2m) + '°C';
+    document.getElementById('cityName').innerText = place.name + ', ' + (place.country || '');
+    document.getElementById('desc').innerText = codes[data.current.weather_code] || 'Cloudy';
+    document.getElementById('humidity').innerText = data.current.relative_humidity_2m + '%';
+    document.getElementById('wind').innerText = data.current.wind_speed_10m + ' km/h';
+    document.getElementById('feels').innerText = Math.round(data.current.apparent_temperature) + '°C';
+  }catch(e){ document.getElementById('error').style.display='block'; }
+}
+document.getElementById('cityInput').addEventListener('keypress', function(e){ if(e.key==='Enter') getWeather(); });
+</script>
+</body>
+</html>

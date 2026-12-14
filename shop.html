@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB Store - E-Commerce</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f5f5f5}
+  header{background:#111;color:white;padding:15px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+  header h1{font-size:22px}
+  header button{background:#ff9900;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding:25px;max-width:1100px;margin:auto}
+  .card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1);text-align:center;padding-bottom:15px}
+  .card img{width:100%;height:180px;object-fit:cover}
+  .card h3{margin:12px 0 5px;font-size:18px}
+  .card p{color:#888;font-size:14px}
+  .price{font-size:20px;font-weight:bold;color:#e67e22;margin:8px 0}
+  .card button{background:#111;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer}
+  .card button:hover{background:#ff9900;color:#111}
+  #cartBox{background:white;max-width:1100px;margin:0 auto 30px;border-radius:15px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+  #cartBox h2{margin-bottom:15px}
+  .cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+  .total{font-size:22px;font-weight:bold;text-align:right;margin-top:15px}
+  .checkout{background:#25D366;color:white;border:none;padding:12px 25px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:10px;float:right}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛍️ AB Store</h1>
+  <button onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<div class="products" id="products"></div>
+
+<div id="cartBox">
+  <h2>🛒 Tumhara Cart</h2>
+  <div id="cartItems"><p style="color:#888">Cart abhi khaali hai, koi product Add karo!</p></div>
+  <div class="total" id="total"></div>
+  <button class="checkout" onclick="checkout()" id="checkoutBtn" style="display:none">Checkout Karo ✅</button>
+  <div style="clear:both"></div>
+</div>
+
+<p style="text-align:center;color:#aaa;padding-bottom:20px">Made by Abu Bakar Subhani</p>
+
+<script>
+let products = [
+  {id:1, name:"Headphones", price:2500, img:"https://picsum.photos/seed/headphone/400/300", desc:"Best Sound Quality"},
+  {id:2, name:"Smart Watch", price:4500, img:"https://picsum.photos/seed/watch/400/300", desc:"Fitness + Notifications"},
+  {id:3, name:"Sneakers", price:5500, img:"https://picsum.photos/seed/shoes/400/300", desc:"Comfortable Shoes"},
+  {id:4, name:"Sunglasses", price:1500, img:"https://picsum.photos/seed/glasses/400/300", desc:"Stylish UV Protection"},
+  {id:5, name:"Backpack", price:3000, img:"https://picsum.photos/seed/bag/400/300", desc:"Laptop Bag"},
+  {id:6, name:"Keyboard", price:3500, img:"https://picsum.photos/seed/keyboard/400/300", desc:"RGB Gaming Keyboard"}
+];
+let cart = [];
+let box = document.getElementById('products');
+products.forEach(p=>{
+  box.innerHTML += `<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Rs. ${p.price}</div><button onclick="addToCart(${p.id})">Add to Cart</button></div>`;
+});
+function addToCart(id){
+  let p = products.find(x=>x.id===id);
+  cart.push(p);
+  document.getElementById('count').innerText = cart.length;
+  updateCart();
+  alert(p.name + ' Cart me add ho gaya!');
+}
+function updateCart(){
+  let div = document.getElementById('cartItems');
+  if(cart.length===0){ div.innerHTML='<p style="color:#888">Cart abhi khaali hai!</p>'; document.getElementById('total').innerText=''; document.getElementById('checkoutBtn').style.display='none'; return; }
+  let total = 0; let html='';
+  cart.forEach((item,i)=>{ total+=item.price; html+=`<div class="cart-item"><span>${item.name}</span><b>Rs. ${item.price} <button onclick="removeItem(${i})" style="background:red;color:white;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;margin-left:10px">X</button></b></div>`; });
+  div.innerHTML=html;
+  document.getElementById('total').innerText='Total: Rs. '+total;
+  document.getElementById('checkoutBtn').style.display='block';
+}
+function removeItem(i){ cart.splice(i,1); document.getElementById('count').innerText=cart.length; updateCart(); }
+function showCart(){ document.getElementById('cartBox').scrollIntoView({behavior:'smooth'}); }
+function checkout(){ alert('Shukriya! Tumhara Order Place ho gaya! Total: Rs. ' + cart.reduce((s,x)=>s+x.price,0)); cart=[]; document.getElementById('count').innerText=0; updateCart(); }
+</script>
+</body>
+</html>

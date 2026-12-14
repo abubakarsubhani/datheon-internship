@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Abu Bakar Subhani - Portfolio</title>
+<style>
+* { scroll-behavior: smooth; }
+body { font-family: Arial; text-align: center; background: #f4f4f4; margin: 0; color: #0f172a; transition: 0.3s; }
+.header { background: #0f172a; color: white; padding: 50px 20px; }
+.header h1 { margin: 0; font-size: 40px; }
+.header p { color: #38bdf8; font-size: 20px; }
+.box { background: white; margin: 20px auto; padding: 20px; width: 80%; max-width: 600px; border-radius: 10px; text-align: left; transition: 0.3s; }
+h2 { color: #0f172a; }
+.skill { background: #e0f2fe; display: inline-block; padding: 8px 15px; margin: 5px; border-radius: 20px; }
+.btn { display: inline-block; background: #0f172a; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+.toggle-btn { position: fixed; top: 15px; right: 15px; background: white; color: black; border: none; padding: 10px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+
+/* Dark Mode */
+body.dark { background: #0f172a; color: white; }
+body.dark .box { background: #1e293b; color: white; }
+body.dark h2 { color: #38bdf8; }
+body.dark .skill { background: #334155; color: white; }
+body.dark .toggle-btn { background: #38bdf8; color: white; }
+</style>
+</head>
+<body>
+
+<button class="toggle-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+<div class="header">
+<img src="photo.jpg.jpg" width="140" height="140" style="border-radius:50%; display:block; margin:0 auto 10px auto; object-fit:cover;">
+    <h1>Abu Bakar Subhani</h1>
+    <p>Web Developer | Intern at Datheon</p>
+<p>Lahore, Pakistan</p>
+</div>
+
+<div class="box">
+<h2>About Me</h2>
+<p>Assalam-o-Alaikum! Mera naam Abu Bakar Subhani hai. Main Web Development seekh raha hoon aur Datheon me Internship kar raha hoon. Mujhe achi aur simple websites banana pasand hai.</p>
+</div>
+
+<div class="box">
+<h2>My Skills</h2>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">JavaScript</span>
+<span class="skill">GitHub</span>
+<span class="skill">VS Code</span>
+</div>
+
+<div class="box">
+<h2>Contact Me</h2>
+<p>Email: abubakarshub22@gmail.com</p>
+<p>GitHub: github.com/abubakarsubhani</p>
+<a class="btn" href="https://github.com/abubakarsubhani">Visit My GitHub</a>
+</div>
+<div style="text-align:center; padding:30px; background:#f8f9fa;">
+<h2>My Projects</h2>
+<div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:20px;">
+<div style="background:white; padding:20px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,0.1); width:220px;">
+<h3>🧮 Calculator</h3>
+<p>Simple calculator with JavaScript</p>
+<a href="calculator.html" style="color:#007bff;">View Project →</a>
+</div>
+<div style="background:white; padding:20px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,0.1); width:220px;">
+<h3>💼 Portfolio</h3>
+<p>My personal portfolio website</p>
+<a href="index.html" style="color:#007bff;">View Project →</a>
+</div>
+<div style="background:white; padding:20px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,0.1); width:220px;">
+<h3>📝 To-Do List</h3>
+<p>Add and delete your daily tasks</p>
+<a href="todo.html" style="color:#007bff;">View Project →</a>
+</div>
+<div style="background: white; padding:20px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+<h3>🧠 Quiz App</h3>
+<p>Test your knowledge with fun questions</p>
+<a href="quiz.html" style="color:#007bff;">View Project →</a>
+</div>
+</div>
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  let btn = document.querySelector('.toggle-btn');
+  if(document.body.classList.contains('dark')){
+    btn.innerHTML = '☀️ Light Mode';
+    localStorage.setItem('theme','dark');
+  } else {
+    btn.innerHTML = '🌙 Dark Mode';
+    localStorage.setItem('theme','light');
+  }
+}
+if(localStorage.getItem('theme')=='dark'){
+  document.body.classList.add('dark');
+  document.querySelector('.toggle-btn').innerHTML = '☀️ Light Mode';
+}
+</script>
+</body>
+</html>
