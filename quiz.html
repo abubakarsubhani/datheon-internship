@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz App</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f0f0f0; }
+.box { background: white; width: 400px; margin: 50px auto; padding: 20px; border-radius: 10px; }
+button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 16px; cursor: pointer; }
+button:hover { background: lightblue; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Quiz App</h2>
+<h3 id="question">Sawal yahan aayega</h3>
+<div id="options"></div>
+<p id="result"></p>
+<p id="score">Score: 0</p>
+</div>
+
+<script>
+let questions = [
+  { q: "Pakistan ka Capital kya hai?", options: ["Lahore", "Karachi", "Islamabad", "Peshawar"], answer: "Islamabad" },
+  { q: "2 + 2 = ?", options: ["3", "4", "5", "6"], answer: "4" },
+  { q: "HTML ka full form kya hai?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language", "Hello Text Markup Language"], answer: "Hyper Text Markup Language" }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  document.getElementById("question").innerText = questions[current].q;
+  document.getElementById("result").innerText = "";
+  let optDiv = document.getElementById("options");
+  optDiv.innerHTML = "";
+  questions[current].options.forEach(function(opt) {
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = function() { checkAnswer(opt); };
+    optDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  if (selected === questions[current].answer) {
+    document.getElementById("result").innerText = "Sahi hai! 🎉";
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+  } else {
+    document.getElementById("result").innerText = "Galat! Sahi jawab: " + questions[current].answer;
+  }
+  setTimeout(function() {
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      document.getElementById("question").innerText = "Quiz Khatam! Total Score: " + score + " / 3";
+      document.getElementById("options").innerHTML = "";
+    }
+  }, 1500);
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
